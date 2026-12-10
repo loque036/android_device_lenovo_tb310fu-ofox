@@ -30,8 +30,10 @@ mka adbd bootimage
 cmp -s out/target/product/tb310fu/recovery/root/system/bin/toolbox out/soong/.intermediates/system/core/toolbox/toolbox/android_recovery_arm64_armv8-a/toolbox || { echo "!!! PATCH FAILED: (012) recovery toolbox is not the recovery variant"; exit 1; }
 # fix013 checks: lock script, TEE rc and import, patched recovery binary, and every NEEDED library resolvable
 R=out/target/product/tb310fu/recovery/root
-# fix017 check: no UPX-packed executables (init in this ramdisk also starts Android)
-if grep -rlaq "UPX!" $R/system/bin $R/sbin 2>/dev/null; then echo "!!! PATCH FAILED: (017) UPX-packed executables: $(grep -rla "UPX!" $R/system/bin $R/sbin | head -5 | tr "\n" " ")"; exit 1; fi
+# fix017/018 check: UPX only on the allowlisted tools (init in this ramdisk also starts Android)
+upx=$(grep -rla "UPX!" $R/system/bin $R/sbin 2>/dev/null | sed 's|.*/||' | sort | tr "\n" " ")
+[ "$upx" = "fastbootd magiskboot update_engine_sideload " ] || { echo "!!! PATCH FAILED: (017/018) UPX-packed set is '$upx', expected exactly fastbootd magiskboot update_engine_sideload"; exit 1; }
+for b in init recovery adbd linker64 toolbox toybox sh keystore2; do f=$(find $R/system/bin -maxdepth 1 -name $b -type f); [ -z "$f" ] || ! grep -aq "UPX!" $f || { echo "!!! PATCH FAILED: (017/018) $b is UPX-packed"; exit 1; }; done
 for f in system/bin/tb310fu-lockparts.sh init.recovery.tee.rc vendor/bin/teei_daemon vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod vendor/bin/hw/android.hardware.gatekeeper@1.0-service vendor/lib64/hw/gatekeeper.beanpod.so system/bin/keystore2; do
   [ -e "$R/$f" ] || { echo "!!! PATCH FAILED: (013) $f missing from the ramdisk"; exit 1; }
 done

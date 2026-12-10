@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 10): not tested yet
+## Unreleased (next build, run 11): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -23,6 +23,10 @@ that fixed them.
 - No UPX-packed executables: OrangeFox's extreme size reduction also packed `init`, `recovery`,
   `adbd` and 21 other executables with UPX (run09). `init` in this image also starts Android, so
   this is switched off, and the build fails if a packed executable shows up (fix017).
+- To fit without that (run10 was still 1.4 MB too large): OrangeFox is English only, uses the
+  Roboto font instead of InterDisplay, recovery's `snapuserd` points to the identical first-stage
+  copy, and only three large tools are UPX-packed: `update_engine_sideload`, `magiskboot` and
+  `fastbootd`. `init`, `recovery`, `adbd` and the linker are never packed (fix018).
 
 ## 2026-12-10, build 6 (run 06)
 

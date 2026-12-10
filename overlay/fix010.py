@@ -31,7 +31,8 @@ keep = [
     "system/lib64/hw/android.hardware.fastboot@1.0-impl-mtk.so",
     "system/etc/recovery.fstab", "init.recovery.mt6768.rc", "init.recovery.mt8786.rc",
 ]
-missing = [k for k in keep if not os.path.exists(os.path.join(R, k))]
+# lexists: fix018 turns system/bin/snapuserd into a symlink to the first-stage copy
+missing = [k for k in keep if not os.path.lexists(os.path.join(R, k))]
 if missing:
     print(f"!!! PATCH FAILED: {TAG} expected files missing: {missing}")
     sys.exit(1)
