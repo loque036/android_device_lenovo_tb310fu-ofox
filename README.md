@@ -45,7 +45,7 @@ Latest release: **2026-12-10 build6 (run 06)**, tested on the tablet.
 | adb | ✅ |
 | MTP | ✅ the tablet shows up as MTP + adb (`18d1:4ee2`); copying files from a PC not tested yet |
 | Shell tools (`getprop`, `setprop`, ...) | ✅ |
-| `/data` and internal storage | ❌ no decryption in build6. Decryption support (fix013–018) is in the next build, **not tested yet** |
+| `/data` and internal storage | ❌ no decryption in build6. Decryption support (fix013–019) is in the next build, **not tested yet** |
 | Backup, restore, installing zips, sideload | not tested yet |
 
 To fit the 32 MiB boot partition with decryption, the next build is English only, uses the Roboto font, and UPX-packs three large tools (never `init`, `recovery` or `adbd`).

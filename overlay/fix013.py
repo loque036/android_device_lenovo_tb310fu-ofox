@@ -68,6 +68,7 @@ BLOBS = [
     ("bin/hw/android.hardware.keymaster@4.1-service.beanpod", 0o755),
     ("bin/hw/android.hardware.gatekeeper@1.0-service", 0o755),
     ("lib64/hw/gatekeeper.beanpod.so", 0o644),
+    ("lib64/hw/android.hardware.gatekeeper@1.0-impl.so", 0o644),  # fix019: passthrough impl the service loads
     ("lib64/libteei_daemon_vfs.so", 0o644),
     ("lib64/libTEECommon.so", 0o644),
     ("lib64/libimsg_log.so", 0o644),

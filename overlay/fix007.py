@@ -17,7 +17,8 @@ V = "/src/device/lenovo/tb310fu/recovery/root/vendor"
 mods = os.path.join(V, "lib", "modules")
 fw = os.path.join(V, "firmware")
 patterns = ["soc1_0_*", "mt6631_*", "gt9886_*", "aw*", "fs1801.fsm", "lib3a.ccu"]
-victims = [p for pat in patterns for p in glob.glob(os.path.join(fw, pat))]
+# aw9610x* is the SAR sensor firmware: without it the driver retries every 5 s and floods the logs (fix019)
+victims = [p for pat in patterns for p in glob.glob(os.path.join(fw, pat)) if not os.path.basename(p).startswith("aw9610x")]
 
 if not os.path.isdir(fw):
     print(f"!!! PATCH FAILED: {TAG} {fw} missing")

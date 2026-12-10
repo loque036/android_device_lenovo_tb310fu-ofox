@@ -34,9 +34,10 @@ R=out/target/product/tb310fu/recovery/root
 upx=$(grep -rla "UPX!" $R/system/bin $R/sbin 2>/dev/null | sed 's|.*/||' | sort | tr "\n" " ")
 [ "$upx" = "fastbootd magiskboot update_engine_sideload " ] || { echo "!!! PATCH FAILED: (017/018) UPX-packed set is '$upx', expected exactly fastbootd magiskboot update_engine_sideload"; exit 1; }
 for b in init recovery adbd linker64 toolbox toybox sh keystore2; do f=$(find $R/system/bin -maxdepth 1 -name $b -type f); [ -z "$f" ] || ! grep -aq "UPX!" $f || { echo "!!! PATCH FAILED: (017/018) $b is UPX-packed"; exit 1; }; done
-for f in system/bin/tb310fu-lockparts.sh init.recovery.tee.rc vendor/bin/teei_daemon vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod vendor/bin/hw/android.hardware.gatekeeper@1.0-service vendor/lib64/hw/gatekeeper.beanpod.so system/bin/keystore2; do
+for f in system/bin/tb310fu-lockparts.sh system/bin/tb310fu-prepdecrypt.sh system/etc/vintf/manifest.xml vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so init.recovery.tee.rc vendor/bin/teei_daemon vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod vendor/bin/hw/android.hardware.gatekeeper@1.0-service vendor/lib64/hw/gatekeeper.beanpod.so system/bin/keystore2; do
   [ -e "$R/$f" ] || { echo "!!! PATCH FAILED: (013) $f missing from the ramdisk"; exit 1; }
 done
+grep -q "toolbox setprop tb310fu.parts.locked 1" $R/system/bin/tb310fu-lockparts.sh && grep -q "tb310fu.km.props=1" $R/init.recovery.tee.rc || { echo "!!! PATCH FAILED: (019) lock gate or keymaster gate missing"; exit 1; }
 grep -q "^import /init.recovery.tee.rc" $R/init.recovery.mt8786.rc || { echo "!!! PATCH FAILED: (013) tee rc not imported"; exit 1; }
 grep -aq "fix013: unable to keep" $R/system/bin/recovery || { echo "!!! PATCH FAILED: (013) recovery binary lacks the keep-locked patch"; exit 1; }
 RE=$(ls -d prebuilts/clang/host/linux-x86/clang-*/bin/llvm-readelf | head -1)

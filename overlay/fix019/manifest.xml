@@ -1,0 +1,6 @@
+<!-- fix019: base framework VINTF manifest for the recovery ramdisk. libvintf only reads the
+     fragments in /system/etc/vintf/manifest/ (keystore2's android.system.keystore2-service.xml)
+     when this file exists; without it servicemanager refused keystore2 and keystore2 crash-looped
+     (run12: "Could not find android.system.keystore2.IKeystoreService/default in the VINTF manifest"). -->
+<manifest version="1.0" type="framework">
+</manifest>

@@ -38,8 +38,8 @@ lock /dev/block/mmcblk0boot1 preloader_b 1
 
 if [ "$ok" = 1 ]; then
     log "all critical partitions locked"
-    $TB setprop tb310fu.parts.locked 1
+    /system/bin/toolbox setprop tb310fu.parts.locked 1
 else
     log "NOT all partitions locked: the TEE will not be started"
-    $TB setprop tb310fu.parts.locked 0
+    /system/bin/toolbox setprop tb310fu.parts.locked 0
 fi
