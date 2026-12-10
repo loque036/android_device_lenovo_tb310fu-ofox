@@ -15,3 +15,4 @@ script is idempotent and explains in its header what was wrong and why the chang
 | [008](../overlay/fix008.py) | No `zip` binary | run02: "boot.img too large (33521664 > 33484800)", 36 KB over | run03 |
 | [009](../overlay/fix009-repack.sh) | Post-build repack with the exact stock cmdline `bootopt=64S3,32N2,64N2 buildvariant=user` | run03 had `buildvariant=eng`; run04 had `twrpfastboot=1`, which makes first-stage init ignore lk's normal-boot flag, so the tablet always started recovery | run04 (corrected in run05) |
 | [010](../overlay/fix010.py) | Remove 18 stock AOSP recovery files from the tree that overwrote the built ones | run04: recovery crash loop, "library librecovery_ui.so not found" | run05 |
+| [011](../overlay/fix011.py) | Own `init.recovery.usb.rc` with FunctionFS MTP (`ffs.mtp`) | run05: "could not open MTP driver, errno: 2", and USB dropped entirely until MTP was switched off | run06 |
