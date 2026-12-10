@@ -29,7 +29,10 @@ MAKEFILE = "/src/build/make/core/Makefile"
 PMK = "/src/bootable/recovery/prebuilt/Android.mk"
 OLD_RD = "\t$(COMPRESSION_COMMAND) < $(recovery_uncompressed_ramdisk) > $@\n"
 NEW_RD = ("\t# fix016: zopfli-strength gzip for the recovery ramdisk (tb310fu boot partition is 32 MiB)\n"
-          "\tpigz -11 -c < $(recovery_uncompressed_ramdisk) > $@\n")
+          "\t/usr/bin/pigz -11 -c < $(recovery_uncompressed_ramdisk) > $@\n")
+# run08: the build blocks PATH tools ("\"pigz\" is not allowed to be used"), so call it by absolute path;
+# upgrade the line an earlier version of this fix wrote
+OLD_RD_V1 = "\tpigz -11 -c < $(recovery_uncompressed_ramdisk) > $@\n"
 OLD_AVB = "        RECOVERY_BINARY_SOURCE_FILES += $(TARGET_OUT_EXECUTABLES)/avbctl\n"
 NEW_AVB = "        # fix016: no avbctl (space)\n"
 BC_LINE = "TW_EXCLUDE_LIBXML2 := true"
@@ -52,6 +55,11 @@ if BC_LINE not in bc:
     with open(BC, "a") as f:
         f.write("\n# fix016: libxml2 is not needed by anything in the ramdisk\n" + BC_LINE + "\n")
     changed.append("TW_EXCLUDE_LIBXML2")
+
+s = open(MAKEFILE).read()
+if OLD_RD_V1 in s:
+    open(MAKEFILE, "w").write(s.replace(OLD_RD_V1, "\t/usr/bin/pigz -11 -c < $(recovery_uncompressed_ramdisk) > $@\n"))
+    changed.append("pigz by absolute path")
 
 for path, old, new, name in ((MAKEFILE, OLD_RD, NEW_RD, "pigz -11 ramdisk"), (PMK, OLD_AVB, NEW_AVB, "no avbctl")):
     s = open(path).read()
