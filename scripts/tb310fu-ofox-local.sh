@@ -1,2 +1,3 @@
 #!/bin/bash
 # tb310fu OrangeFox: apply all numbered fixes to /src (run inside the build container)
+PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix001.py || echo "!!! PATCH FAILED: (001)"
