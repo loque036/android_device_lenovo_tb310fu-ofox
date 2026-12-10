@@ -26,6 +26,8 @@ find out/target/product/tb310fu -name build.prop -not -path "*/symbols/*" -delet
 rm -rf out/target/product/tb310fu/obj/ETC/*build.prop_intermediates out/target/product/tb310fu/obj/ETC/*build_prop_intermediates
 ccache -M 20G >/dev/null 2>&1 || true
 mka adbd bootimage
+# fix012 check: the image must carry the recovery variant of toolbox, byte for byte
+cmp -s out/target/product/tb310fu/recovery/root/system/bin/toolbox out/soong/.intermediates/system/core/toolbox/toolbox/android_recovery_arm64_armv8-a/toolbox || { echo "!!! PATCH FAILED: (012) recovery toolbox is not the recovery variant"; exit 1; }
 date -u
 echo "##### step: collect"
 P=out/target/product/tb310fu
