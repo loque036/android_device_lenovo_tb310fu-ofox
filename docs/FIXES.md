@@ -14,3 +14,4 @@ script is idempotent and explains in its header what was wrong and why the chang
 | [007](../overlay/fix007.py) | Drop vendor kernel modules and unused firmware (keep FT8201 touch firmware and the TEE apps) | Same size error; nothing in recovery loads them (about 3.2 MB gz) | run02 |
 | [008](../overlay/fix008.py) | No `zip` binary | run02: "boot.img too large (33521664 > 33484800)", 36 KB over | run03 |
 | [009](../overlay/fix009-repack.sh) | Post-build repack with the exact stock cmdline `bootopt=64S3,32N2,64N2 buildvariant=user` | run03 had `buildvariant=eng`; run04 had `twrpfastboot=1`, which makes first-stage init ignore lk's normal-boot flag, so the tablet always started recovery | run04 (corrected in run05) |
+| [010](../overlay/fix010.py) | Remove 18 stock AOSP recovery files from the tree that overwrote the built ones | run04: recovery crash loop, "library librecovery_ui.so not found" | run05 |
