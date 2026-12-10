@@ -14,6 +14,8 @@ that fixed them.
   device is patched to keep them locked. Up to build 6 that routine left every partition writable.
 - Room for it: the unused ubsan runtime is gone, and OrangeFox's extreme size reduction removes
   the extra fonts (the default font stays) (fix014).
+- The MediaTek boot control HAL can load: `libmtk_bsg.so` was missing from the ramdisk (fix015).
+  Slot switching and A/B zip installs depend on it.
 
 ## 2026-12-10, build 6 (run 06)
 
