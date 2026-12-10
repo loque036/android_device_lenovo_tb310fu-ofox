@@ -12,6 +12,8 @@ that fixed them.
   seccfg, proinfo, lk, preloader and a few Lenovo ones) are made read-only in the kernel, and the
   TEE only starts if that worked. TWRP's routine that clears the read-only flag on every block
   device is patched to keep them locked. Up to build 6 that routine left every partition writable.
+- Room for it: the unused ubsan runtime is gone, and OrangeFox's extreme size reduction removes
+  the extra fonts (the default font stays) (fix014).
 
 ## 2026-12-10, build 6 (run 06)
 
