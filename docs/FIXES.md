@@ -13,3 +13,4 @@ script is idempotent and explains in its header what was wrong and why the chang
 | [006](../overlay/fix006.py) | No extra languages, nano, ntfs-3g or bash | run01: "boot.img too large (41322496 > 33484800)"; the kernel only unpacks gzip ramdisks | run02 |
 | [007](../overlay/fix007.py) | Drop vendor kernel modules and unused firmware (keep FT8201 touch firmware and the TEE apps) | Same size error; nothing in recovery loads them (about 3.2 MB gz) | run02 |
 | [008](../overlay/fix008.py) | No `zip` binary | run02: "boot.img too large (33521664 > 33484800)", 36 KB over | run03 |
+| [009](../overlay/fix009-repack.sh) | Post-build repack with the exact stock cmdline `bootopt=64S3,32N2,64N2 buildvariant=user` | run03 had `buildvariant=eng`; run04 had `twrpfastboot=1`, which makes first-stage init ignore lk's normal-boot flag, so the tablet always started recovery | run04 (corrected in run05) |

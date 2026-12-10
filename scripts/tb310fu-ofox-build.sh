@@ -26,4 +26,9 @@ P=out/target/product/tb310fu
 ls -l $P/*.img $P/*.zip 2>/dev/null || true
 mkdir -p /out
 cp -v $P/OrangeFox*.zip $P/OrangeFox*.img /out/
+echo "##### step: repack"
+for i in /out/OrangeFox*.img; do bash /jobs/tb310fu/overlay/fix009-repack.sh "$i"; done
+# the installer zip carries its own copy of the image: refresh it so both match
+cd /out && Z=$(ls OrangeFox*.zip) && I=$(ls OrangeFox*.img) && N=$(unzip -Z1 "$Z" | grep -E '\.img$' | head -1) && \
+  { [ -n "$N" ] && mkdir -p /tmp/z/$(dirname "$N") && cp "$I" "/tmp/z/$N" && (cd /tmp/z && zip -q "/out/$Z" "$N") && echo "zip: updated $N" || echo "zip: no image inside, left as is"; }
 cd /out && sha256sum * > SHA256SUMS && cat SHA256SUMS
