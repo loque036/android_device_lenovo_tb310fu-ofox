@@ -9,3 +9,4 @@ script is idempotent and explains in its header what was wrong and why the chang
 | [002](../overlay/fix002.py) | Kernel and dtb from stock S000909 `boot.img` | The tree's kernel is from S000906; with recovery-as-boot it also boots Android, so it should match the S000909 vendor | run01 |
 | [003](../overlay/fix003.py) | BoardConfig: boot 32 MiB, super 8 GiB, dtb offset, stock os_version/patch 12.0.0 / 2025-03 | Tree said 40 MiB boot and 8.5 GiB super; 2099 / 16.1.0 "anti-rollback" values would upgrade keymaster keys | run01 |
 | [004](../overlay/fix004.py) | Safe `recovery.fstab` (no nvram, nvdata, nvcfg, protect1/2, persist, proinfo, seccfg, lk); slotselect on dtbo/vbmeta* | The stock fstab put calibration and identity partitions in the Wipe/Format/Restore menus | run01 |
+| [005](../overlay/fix005.py) | OrangeFox block: virtual A/B, screen 1340 px, status bar 48 px, maintainer | Defaults are for 1080×1920 phones and non-A/B devices | run01 |
