@@ -4,6 +4,23 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
+## 2026-12-10, build 6 (run 06)
+
+Image 33,300,480 bytes, 184,320 bytes free in the 32 MiB boot partition.
+
+- MTP works together with adb: OrangeFox's own USB setup with FunctionFS MTP (fix011).
+- Shell tools work again: `toolbox` is the recovery build, checked byte for byte (fix012).
+
+Tested on the tablet (flashed to `boot_a`):
+- Android boots normally from the image (65–80 s).
+- OrangeFox: UI and touch; USB shows up as MTP + adb (`18d1:4ee2`); `getprop` works.
+
+Not tested yet: copying files over MTP from a PC, backup and restore, installing zips, adb
+sideload.
+
+Known limits: `/data` does not mount (no decryption), so internal storage (`/sdcard`) is only a
+folder in RAM and anything saved there is lost on reboot.
+
 ## 2026-12-10, build 5 (run 05)
 
 First build that boots. Image 33,298,432 bytes, 186,368 bytes free in the 32 MiB boot partition.

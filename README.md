@@ -2,7 +2,7 @@
 
 ![OrangeFox](https://img.shields.io/badge/OrangeFox-fox__12.1-F57C00)
 ![Status](https://img.shields.io/badge/status-in_development-orange)
-![Latest build](https://img.shields.io/badge/latest_build-2026--12--10_build5-green)
+![Latest build](https://img.shields.io/badge/latest_build-2026--12--10_build6-green)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial **OrangeFox Recovery** (branch `fox_12.1`) for the **Lenovo Tab M9, Wi-Fi (TB310FU,
@@ -36,16 +36,16 @@ started yet).
 
 ## Status
 
-Latest release: **2026-12-10 build5 (run 05)**, tested on the tablet.
+Latest release: **2026-12-10 build6 (run 06)**, tested on the tablet.
 
 | | |
 |---|---|
-| Android boots from the image | ✅ |
+| Android boots from the image | ✅ (65–80 s) |
 | OrangeFox UI, display, touch | ✅ |
-| adb | ✅ (only with MTP switched off in the menu) |
-| MTP | ❌ switching it on drops USB completely |
-| Shell tools (`getprop`, `setprop`, ...) | ❌ broken `toolbox` |
-| `/data` and internal storage | ❌ no decryption yet |
+| adb | ✅ |
+| MTP | ✅ the tablet shows up as MTP + adb (`18d1:4ee2`); copying files from a PC not tested yet |
+| Shell tools (`getprop`, `setprop`, ...) | ✅ |
+| `/data` and internal storage | ❌ no decryption yet: `/data` does not mount, and `/sdcard` is only a folder in RAM |
 | Backup, restore, installing zips, sideload | not tested yet |
 
 Full history: [CHANGELOG.md](CHANGELOG.md).
