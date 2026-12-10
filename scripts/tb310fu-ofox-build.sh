@@ -28,6 +28,22 @@ ccache -M 20G >/dev/null 2>&1 || true
 mka adbd bootimage
 # fix012 check: the image must carry the recovery variant of toolbox, byte for byte
 cmp -s out/target/product/tb310fu/recovery/root/system/bin/toolbox out/soong/.intermediates/system/core/toolbox/toolbox/android_recovery_arm64_armv8-a/toolbox || { echo "!!! PATCH FAILED: (012) recovery toolbox is not the recovery variant"; exit 1; }
+# fix013 checks: lock script, TEE rc and import, patched recovery binary, and every NEEDED library resolvable
+R=out/target/product/tb310fu/recovery/root
+for f in system/bin/tb310fu-lockparts.sh init.recovery.tee.rc vendor/bin/teei_daemon vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod vendor/bin/hw/android.hardware.gatekeeper@1.0-service vendor/lib64/hw/gatekeeper.beanpod.so system/bin/keystore2; do
+  [ -e "$R/$f" ] || { echo "!!! PATCH FAILED: (013) $f missing from the ramdisk"; exit 1; }
+done
+grep -q "^import /init.recovery.tee.rc" $R/init.recovery.mt8786.rc || { echo "!!! PATCH FAILED: (013) tee rc not imported"; exit 1; }
+grep -aq "fix013: unable to keep" $R/system/bin/recovery || { echo "!!! PATCH FAILED: (013) recovery binary lacks the keep-locked patch"; exit 1; }
+RE=$(ls -d prebuilts/clang/host/linux-x86/clang-*/bin/llvm-readelf | head -1)
+miss=0
+for e in $(find $R/system/bin $R/system/lib64 $R/vendor/bin $R/vendor/lib64 -type f); do
+  for l in $($RE -d "$e" 2>/dev/null | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
+    [ -e $R/system/lib64/$l ] || [ -e $R/vendor/lib64/$l ] || [ -e $R/vendor/lib64/hw/$l ] || [ -e $R/system/lib64/hw/$l ] || { case "$e" in */keystore_cli_v2) echo "warning: missing lib $l (debug tool keystore_cli_v2)";; *) echo "missing lib: $l (needed by ${e#$R/})"; miss=1;; esac; }
+  done
+done
+[ $miss = 0 ] || { echo "!!! PATCH FAILED: (013/014) libraries missing from the ramdisk"; exit 1; }
+echo "fix013/014 checks OK"
 date -u
 echo "##### step: collect"
 P=out/target/product/tb310fu

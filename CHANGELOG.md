@@ -4,6 +4,15 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
+## Unreleased (next build, run 07): not tested yet
+
+- Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
+  `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
+- Before the TEE starts, the critical partitions (nvram, nvdata, nvcfg, protect1/2, persist,
+  seccfg, proinfo, lk, preloader and a few Lenovo ones) are made read-only in the kernel, and the
+  TEE only starts if that worked. TWRP's routine that clears the read-only flag on every block
+  device is patched to keep them locked. Up to build 6 that routine left every partition writable.
+
 ## 2026-12-10, build 6 (run 06)
 
 Image 33,300,480 bytes, 184,320 bytes free in the 32 MiB boot partition.
