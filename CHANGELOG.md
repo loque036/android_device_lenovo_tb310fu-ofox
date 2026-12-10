@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 07): not tested yet
+## Unreleased (next build, run 08): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -16,6 +16,9 @@ that fixed them.
   the extra fonts (the default font stays) (fix014).
 - The MediaTek boot control HAL can load: `libmtk_bsg.so` was missing from the ramdisk (fix015).
   Slot switching and A/B zip installs depend on it.
+- Everything fits again: run07 was 1.6 MB too large for the boot partition. The recovery ramdisk is
+  now compressed with zopfli-strength gzip (still plain gzip, which the kernel needs), and libraries
+  nothing links are left out (fix016).
 
 ## 2026-12-10, build 6 (run 06)
 

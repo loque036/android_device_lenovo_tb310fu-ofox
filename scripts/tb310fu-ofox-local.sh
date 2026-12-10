@@ -14,3 +14,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix012.py || echo "!!! P
 PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix013.py || echo "!!! PATCH FAILED: (013)"
 PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix014.py || echo "!!! PATCH FAILED: (014)"
 PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix015.py || echo "!!! PATCH FAILED: (015)"
+PYTHONDONTWRITEBYTECODE=1 python3 /jobs/tb310fu/overlay/fix016.py || echo "!!! PATCH FAILED: (016)"

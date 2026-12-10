@@ -81,10 +81,8 @@ BLOBS = [
     ("lib64/libsoft_attestation_cert.so", 0o644),
     ("lib64/libcppbor_external.so", 0o644),
     ("lib64/libcppcose_rkp.so", 0o644),
-    ("lib64/android.hardware.keymaster@3.0.so", 0o644),
-    ("lib64/android.hardware.keymaster@4.0.so", 0o644),
-    ("lib64/android.hardware.keymaster@4.1.so", 0o644),
-    ("lib64/android.hardware.gatekeeper@1.0.so", 0o644),
+    # the HIDL interface libraries (keymaster@3.0/4.0/4.1, gatekeeper@1.0) come from the crypto build
+    # in system/lib64 (fix016)
 ]
 for rel, mode in BLOBS:
     src = os.path.join(STOCK, rel)

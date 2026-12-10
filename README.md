@@ -45,7 +45,7 @@ Latest release: **2026-12-10 build6 (run 06)**, tested on the tablet.
 | adb | ✅ |
 | MTP | ✅ the tablet shows up as MTP + adb (`18d1:4ee2`); copying files from a PC not tested yet |
 | Shell tools (`getprop`, `setprop`, ...) | ✅ |
-| `/data` and internal storage | ❌ no decryption in build6. Decryption support (fix013–015) is in the next build, **not tested yet** |
+| `/data` and internal storage | ❌ no decryption in build6. Decryption support (fix013–016) is in the next build, **not tested yet** |
 | Backup, restore, installing zips, sideload | not tested yet |
 
 Full history: [CHANGELOG.md](CHANGELOG.md).
@@ -90,7 +90,7 @@ Inputs that are **not** in this repository (Lenovo's files, not ours to publish)
 - `/w/ref/stock-vendor-S000909/vendor`: a copy of the stock S000909 `vendor` partition (fix013
   and fix015 take the TEE services and a few libraries from it).
 
-Then, in a Docker container (Ubuntu 22.04, JDK 11) with the OrangeFox `fox_12.1` tree mounted at
+Then, in a Docker container (Ubuntu 22.04, JDK 11, with `pigz` installed for fix016) with the OrangeFox `fox_12.1` tree mounted at
 `/src`, this repository at `/jobs/tb310fu` and an output folder at `/out`:
 
 ```
