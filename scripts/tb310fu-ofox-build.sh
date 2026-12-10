@@ -43,7 +43,7 @@ RE=$(ls -d prebuilts/clang/host/linux-x86/clang-*/bin/llvm-readelf | head -1)
 miss=0
 for e in $(find $R/system/bin $R/system/lib64 $R/vendor/bin $R/vendor/lib64 -type f); do
   for l in $($RE -d "$e" 2>/dev/null | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
-    [ -e $R/system/lib64/$l ] || [ -e $R/vendor/lib64/$l ] || [ -e $R/vendor/lib64/hw/$l ] || [ -e $R/system/lib64/hw/$l ] || { case "$e" in */keystore_cli_v2) echo "warning: missing lib $l (debug tool keystore_cli_v2)";; *) echo "missing lib: $l (needed by ${e#$R/})"; miss=1;; esac; }
+    [ -e $R/system/lib64/$l ] || [ -e $R/vendor/lib64/$l ] || [ -e $R/vendor/lib64/hw/$l ] || [ -e $R/system/lib64/hw/$l ] || { case "$e" in */keystore_cli_v2|*/openaes) echo "warning: missing lib $l (${e##*/}: unused, encrypted backups are compiled out)";; *) echo "missing lib: $l (needed by ${e#$R/})"; miss=1;; esac; }
   done
 done
 [ $miss = 0 ] || { echo "!!! PATCH FAILED: (013/014) libraries missing from the ramdisk"; exit 1; }
