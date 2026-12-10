@@ -30,6 +30,8 @@ mka adbd bootimage
 cmp -s out/target/product/tb310fu/recovery/root/system/bin/toolbox out/soong/.intermediates/system/core/toolbox/toolbox/android_recovery_arm64_armv8-a/toolbox || { echo "!!! PATCH FAILED: (012) recovery toolbox is not the recovery variant"; exit 1; }
 # fix013 checks: lock script, TEE rc and import, patched recovery binary, and every NEEDED library resolvable
 R=out/target/product/tb310fu/recovery/root
+# fix017 check: no UPX-packed executables (init in this ramdisk also starts Android)
+if grep -rlaq "UPX!" $R/system/bin $R/sbin 2>/dev/null; then echo "!!! PATCH FAILED: (017) UPX-packed executables: $(grep -rla "UPX!" $R/system/bin $R/sbin | head -5 | tr "\n" " ")"; exit 1; fi
 for f in system/bin/tb310fu-lockparts.sh init.recovery.tee.rc vendor/bin/teei_daemon vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod vendor/bin/hw/android.hardware.gatekeeper@1.0-service vendor/lib64/hw/gatekeeper.beanpod.so system/bin/keystore2; do
   [ -e "$R/$f" ] || { echo "!!! PATCH FAILED: (013) $f missing from the ramdisk"; exit 1; }
 done

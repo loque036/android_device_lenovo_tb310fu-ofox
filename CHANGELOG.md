@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 09): not tested yet
+## Unreleased (next build, run 10): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -20,6 +20,9 @@ that fixed them.
   now compressed with zopfli-strength gzip (still plain gzip, which the kernel needs), and libraries
   nothing links are left out (fix016). run08 stopped because the build refuses PATH tools; pigz is
   now called by its full path.
+- No UPX-packed executables: OrangeFox's extreme size reduction also packed `init`, `recovery`,
+  `adbd` and 21 other executables with UPX (run09). `init` in this image also starts Android, so
+  this is switched off, and the build fails if a packed executable shows up (fix017).
 
 ## 2026-12-10, build 6 (run 06)
 
