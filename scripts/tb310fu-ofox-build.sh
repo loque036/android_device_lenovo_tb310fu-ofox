@@ -16,6 +16,8 @@ source build/envsetup.sh
 [ -f device/lenovo/tb310fu/vendorsetup.sh ] && source device/lenovo/tb310fu/vendorsetup.sh
 set -e
 lunch twrp_tb310fu-eng
+# recovery ramdisk staging is copied with cp, so files removed from the tree would survive: start it clean
+rm -rf out/target/product/tb310fu/recovery out/target/product/tb310fu/ramdisk-recovery* out/target/product/tb310fu/boot.img
 ccache -M 20G >/dev/null 2>&1 || true
 mka adbd bootimage
 date -u

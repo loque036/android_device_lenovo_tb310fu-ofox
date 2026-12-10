@@ -11,3 +11,4 @@ script is idempotent and explains in its header what was wrong and why the chang
 | [004](../overlay/fix004.py) | Safe `recovery.fstab` (no nvram, nvdata, nvcfg, protect1/2, persist, proinfo, seccfg, lk); slotselect on dtbo/vbmeta* | The stock fstab put calibration and identity partitions in the Wipe/Format/Restore menus | run01 |
 | [005](../overlay/fix005.py) | OrangeFox block: virtual A/B, screen 1340 px, status bar 48 px, maintainer | Defaults are for 1080×1920 phones and non-A/B devices | run01 |
 | [006](../overlay/fix006.py) | No extra languages, nano, ntfs-3g or bash | run01: "boot.img too large (41322496 > 33484800)"; the kernel only unpacks gzip ramdisks | run02 |
+| [007](../overlay/fix007.py) | Drop vendor kernel modules and unused firmware (keep FT8201 touch firmware and the TEE apps) | Same size error; nothing in recovery loads them (about 3.2 MB gz) | run02 |
