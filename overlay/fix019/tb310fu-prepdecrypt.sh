@@ -8,7 +8,8 @@
 # keymaster asks for a key upgrade and the upgraded key would no longer open in Android.
 # So the values must be exactly Android's, and when unsure they stay at the recovery defaults
 # (12 / 2025-03, never above Android's), which can only make decryption fail, never change a key.
-# The beanpod TEE keeps the values from its first Configure until reboot, so this must run before
+# Runs as a oneshot service (it waits for the system device), and the beanpod TEE keeps the values
+# from its first Configure until reboot, so this must finish before
 # the keymaster HAL starts (init.recovery.tee.rc waits for tb310fu.km.props=1).
 #
 #  - TrebleDroid/phh GSI (system/bin/rw-system.sh redirects these two props for vendor keymaster to
@@ -24,9 +25,18 @@ done_() { /system/bin/toolbox setprop tb310fu.km.props 1; exit 0; }
 
 slot=$(getprop ro.boot.slot_suffix)
 SYS=/dev/block/mapper/system$slot
+# OrangeFox creates the dynamic-partition devices itself, after init's "on fs" (run13), so wait for it
+i=0
+while [ ! -b $SYS ] && [ $i -lt 300 ]; do sleep 0.2; i=$((i + 1)); done
+log "$SYS present after $((i / 5)) s"
 M=/tmp/tb310fu-sys
 mkdir -p $M
-if ! mount -t ext4 -o ro,noload $SYS $M 2>/dev/null && ! mount -o ro $SYS $M 2>/dev/null; then
+ok=0
+for t in 1 2 3 4 5 6; do
+    if mount -t ext4 -o ro,noload $SYS $M 2>/dev/null || mount -o ro $SYS $M 2>/dev/null; then ok=1; break; fi
+    sleep 0.5
+done
+if [ $ok = 0 ]; then
     log "cannot mount $SYS read-only: keeping recovery defaults"
     done_
 fi

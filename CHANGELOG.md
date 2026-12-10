@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 13): not tested yet
+## Unreleased (next build, run 14): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -31,6 +31,10 @@ that fixed them.
   key: it needs the same OS version and patch level Android gives it (13 / 2025-03-01 on this
   TrebleDroid GSI). A new step computes those exactly as Android does before keymaster starts
   (fix019). Tested by hand on run12: the TEE and keymaster come up; decryption itself not yet.
+- run13 on the tablet: Android boots (70 s); in OrangeFox the lock, TEE, keymaster, gatekeeper and
+  keystore2 all start by themselves now. The version step ran too early: OrangeFox creates the
+  system device only later, so it kept the safe defaults and keymaster refused the key again. It
+  now waits for that device (up to 60 s) before keymaster starts.
 - To fit without that (run10 was still 1.4 MB too large): OrangeFox is English only, uses the
   Roboto font instead of InterDisplay, recovery's `snapuserd` points to the identical first-stage
   copy, and only three large tools are UPX-packed: `update_engine_sideload`, `magiskboot` and

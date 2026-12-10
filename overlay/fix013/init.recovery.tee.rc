@@ -13,7 +13,15 @@ on init
 on fs
     exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/tb310fu-lockparts.sh
     # fix019: keymaster must see the same OS version/patch as Android before it first starts
-    exec u:r:recovery:s0 root root -- /system/bin/sh /system/bin/tb310fu-prepdecrypt.sh
+    start tb310fu-prepdecrypt
+
+# waits for OrangeFox to create /dev/block/mapper/system* (run13), then sets tb310fu.km.props=1
+service tb310fu-prepdecrypt /system/bin/sh /system/bin/tb310fu-prepdecrypt.sh
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
 
 on property:tb310fu.parts.locked=1
     start teei_daemon
