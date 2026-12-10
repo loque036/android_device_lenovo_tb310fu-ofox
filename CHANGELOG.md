@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next builds, run 14 and 15): not tested yet
+## Unreleased (next build, run 16): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -39,6 +39,11 @@ that fixed them.
   (wrong `OF_SCREEN_H`), brightness used a 4050 maximum on a 255 backlight, battery was read from
   a health HAL that does not run in recovery, and the SAR proximity sensor showed up as five key
   devices. Scrolling is expected to come back with the scale fix; to be retested.
+- run14 on the tablet: Android boots; in OrangeFox everything starts in order, but keymaster still
+  refused the key. Its log named the reason: "key os patch level(202605) > os patch level(202503)".
+  The GSI's keymaster redirect does not cover Lenovo's beanpod keymaster, so Android gives it the
+  system build.prop values (16 / 2026-05-01). Recovery now uses exactly those (fix021). run15 (UI
+  only) was stopped so run16 has both.
 - To fit without that (run10 was still 1.4 MB too large): OrangeFox is English only, uses the
   Roboto font instead of InterDisplay, recovery's `snapuserd` points to the identical first-stage
   copy, and only three large tools are UPX-packed: `update_engine_sideload`, `magiskboot` and
