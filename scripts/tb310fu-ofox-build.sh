@@ -48,6 +48,13 @@ for e in $(find $R/system/bin $R/system/lib64 $R/vendor/bin $R/vendor/lib64 -typ
   done
 done
 [ $miss = 0 ] || { echo "!!! PATCH FAILED: (013/014) libraries missing from the ramdisk"; exit 1; }
+# fix024: every theme XML in the final ramdisk must parse (OrangeFox edits them after our fixes)
+python3 -c "import glob,sys,xml.etree.ElementTree as E
+bad=[]
+for p in glob.glob(\"$R/twres/**/*.xml\", recursive=True):
+    try: E.parse(p)
+    except Exception as e: bad.append(p+\": \"+str(e))
+print(\"\\n\".join(bad) or \"theme XML OK\"); sys.exit(1 if bad else 0)" || { echo "!!! PATCH FAILED: (024) broken theme XML in the ramdisk"; exit 1; }
 echo "fix013/014 checks OK"
 date -u
 echo "##### step: collect"

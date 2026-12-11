@@ -61,17 +61,27 @@ for rel, pairs in (
     if n != s:
         open(p, "w").write(n)
         changed.append(rel)
+# fix024: the "Inter Display" list items must stay. OrangeFox's size reduction deletes every
+# font3..font9 line plus the 2 lines after it in customization.xml; for font7 those 2 lines are the
+# data line and this list item. Without the item, it deleted the closing </listbox> instead, the XML
+# broke, and the font sub-pages (and their back actions) were never loaded (run16 user report).
+# Earlier fix018 versions removed the item, so put it back where it is missing.
 cust = os.path.join(GUI, "portrait_hdpi/pages/customization.xml")
-lines = open(cust).read().split("\n")
-keep = [l for l in lines if l.strip() != '<listitem name="Inter Display">InterDisplay</listitem>']
-if len(keep) != len(lines):
-    open(cust, "w").write("\n".join(keep))
-    changed.append("font list")
+s = open(cust).read()
+for var in ("theme_font_tmp", "theme_sec_font_tmp"):
+    bad = ('<font resource="font7" spacing="%fileselector_spacing%" color="%text%" />\n'
+           '\t\t\t\t<data name="' + var + '"/>\n\t\t\t</listbox>')
+    good = bad.replace('/>\n\t\t\t</listbox>', '/>\n\t\t\t\t<listitem name="Inter Display">InterDisplay</listitem>\n\t\t\t</listbox>')
+    if bad in s:
+        s = s.replace(bad, good)
+        changed.append("font list restored (" + var + ")")
+open(cust, "w").write(s)
 for f in glob.glob(os.path.join(GUI, "common/fonts/InterDisplay-*.ttf")):
     os.remove(f)
     changed.append("rm " + os.path.basename(f))
 left = [l for l in open(os.path.join(GUI, "portrait_hdpi/resources/images.xml")).read().split("\n") if "InterDisplay" in l]
-left += [p for p in glob.glob(os.path.join(GUI, "**/*.xml"), recursive=True) if "InterDisplay" in open(p, errors="ignore").read()]
+left += [p for p in glob.glob(os.path.join(GUI, "**/*.xml"), recursive=True)
+         if "InterDisplay" in open(p, errors="ignore").read().replace('<listitem name="Inter Display">InterDisplay</listitem>', "")]  # fix024: list items stay (OrangeFox deletes them with the font7 lines)
 if left:
     fail(f"InterDisplay still referenced: {left[:3]}")
 

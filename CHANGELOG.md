@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 18): not tested yet
+## Unreleased (next build, run 19): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -52,6 +52,11 @@ that fixed them.
 - run16 UI (user test): battery and brightness work; the UI is better but still very big, and some
   menus still do not scroll. fix023 makes text, icons and rows 75% of that size (full width kept).
   run17 was stopped right after it started so run18 has fix022 and fix023.
+- More from the run16 test: the fonts page could not be left (a theme file broken by the build;
+  fix024, plus a build check for broken theme files) and the right-edge back gesture did not work
+  (edge zones widened; to be retested). Only Files and Settings scrolled: the other menus are
+  fixed pages laid out for screens at least 1920 theme px tall, and fix020 gave this one 1809, so
+  their lower part was cut off. fix023 makes it 2412. run18 was stopped so run19 has all of it.
 - To fit without that (run10 was still 1.4 MB too large): OrangeFox is English only, uses the
   Roboto font instead of InterDisplay, recovery's `snapuserd` points to the identical first-stage
   copy, and only three large tools are UPX-packed: `update_engine_sideload`, `magiskboot` and
