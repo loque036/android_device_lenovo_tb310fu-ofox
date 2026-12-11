@@ -20,6 +20,9 @@ Tested on the tablet (flashed to `boot_a`, with the installed TrebleDroid GSI):
 Not tested yet: unlocking with a PIN, pattern or password; the fonts page and the right-edge back
 gesture (fix024); scrolling in the fixed menus (fix023); backup, restore, zip installs, sideload.
 
+Found after release (fixed in fix025 for the next build): the lock screen cannot be unlocked by
+swiping up, and the battery icon shows a stray half battery next to it.
+
 Builds 12, 13, 14 and 16 also booted Android and are released as development builds: they show the
 decryption work step by step but cannot decrypt `/data`. What was fixed after each:
 
