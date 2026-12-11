@@ -2,7 +2,7 @@
 
 ![OrangeFox](https://img.shields.io/badge/OrangeFox-fox__12.1-F57C00)
 ![Status](https://img.shields.io/badge/status-in_development-orange)
-![Latest build](https://img.shields.io/badge/latest_build-2026--12--11_build20-green)
+![Latest build](https://img.shields.io/badge/latest_build-2026--12--11_build22-green)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial **OrangeFox Recovery** (branch `fox_12.1`) for the **Lenovo Tab M9, Wi-Fi (TB310FU,
@@ -36,7 +36,7 @@ started yet).
 
 ## Status
 
-Latest release: **2026-12-11 build20 (run 20)**, tested on the tablet.
+Latest release: **2026-12-11 build22 (run 22)**, tested on the tablet.
 
 | | |
 |---|---|

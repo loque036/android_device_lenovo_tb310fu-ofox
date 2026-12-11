@@ -4,6 +4,22 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
+## 2026-12-11, build 22 (run 22)
+
+Image 33,007,616 bytes, 477,184 bytes free in the 32 MiB boot partition.
+
+- The lock screen unlocks again with a swipe up, and the swipe-up home gesture works (fix025).
+- The battery icon is drawn at its own size: no stray half battery next to it (fix025).
+
+Tested on the tablet (flashed to `boot_a`): Android boots; `/data` decrypts; battery icon checked
+through a camera pointed at the tablet; unlock checked on build 21 with a simulated swipe (the
+gesture code is the same in build 22). Build 21 also booted and decrypted, but still had the
+battery icon bug.
+
+Not tested yet: a real finger swipe on the lock screen; the fonts page and the right-edge back
+gesture; scrolling in the fixed menus; PIN, pattern or password unlock; backup, restore, zip
+installs, sideload.
+
 ## 2026-12-11, build 20 (run 20)
 
 Image 33,007,616 bytes, 477,184 bytes free in the 32 MiB boot partition.
