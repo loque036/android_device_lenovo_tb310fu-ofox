@@ -16,9 +16,11 @@ through a camera pointed at the tablet; unlock checked on build 21 with a simula
 gesture code is the same in build 22). Build 21 also booted and decrypted, but still had the
 battery icon bug.
 
-Not tested yet: a real finger swipe on the lock screen; the fonts page and the right-edge back
-gesture; scrolling in the fixed menus; PIN, pattern or password unlock; backup, restore, zip
-installs, sideload.
+Tested by hand (2026-12-12): unlocking with a finger swipe, scrolling in the menus that used to
+be cut off, and the fonts page all work. The back gesture from the right edge still does nothing;
+the left edge works (known issue, low priority).
+
+Not tested yet: PIN, pattern or password unlock; backup, restore, zip installs, sideload.
 
 ## 2026-12-11, build 20 (run 20)
 

@@ -47,7 +47,7 @@ Latest release: **2026-12-11 build22 (run 22)**, tested on the tablet.
 | Shell tools (`getprop`, `setprop`, ...) | ✅ |
 | `/data` and internal storage | ✅ decrypts (metadata encryption + FBE v2, Microtrust TEE), tested without a screen lock; PIN, pattern and password not tested yet |
 | Battery, brightness | ✅ |
-| UI scale | ✅ smaller tablet scale since build20; scrolling in fixed menus, fonts page and right-edge back gesture to be retested |
+| UI scale | ✅ smaller tablet scale since build20; menus scroll and the fonts page works (build22); back gesture works from the left edge only |
 | Backup, restore, installing zips, sideload | not tested yet |
 
 To fit the 32 MiB boot partition with decryption, builds from run11 on are English only, use the Roboto font, and UPX-pack three large tools (never `init`, `recovery` or `adbd`).
