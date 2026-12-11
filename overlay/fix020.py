@@ -43,7 +43,7 @@ for old, new in (("OF_SCREEN_H := 1340\n", "OF_SCREEN_H := 1809\n"),
                  ("OF_STATUS_H := 48\n", "OF_STATUS_H := 72\n"),
                  ("TW_DEFAULT_BRIGHTNESS := 2045\n", "TW_DEFAULT_BRIGHTNESS := 128\n"),
                  ("TW_MAX_BRIGHTNESS := 4050\n", "TW_MAX_BRIGHTNESS := 255\n")):
-    if new in bc and old not in bc:
+    if (new in bc or (new.startswith("OF_SCREEN_H") and "OF_SCREEN_H := 2412\n" in bc)) and old not in bc:  # 2412: fix023
         continue
     if bc.count(old) != 1:
         fail(f"expected 1 match of {old.strip()!r}, found {bc.count(old)}")
