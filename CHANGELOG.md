@@ -4,7 +4,7 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 16): not tested yet
+## Unreleased (next build, run 17): not tested yet
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).
@@ -44,6 +44,11 @@ that fixed them.
   The GSI's keymaster redirect does not cover Lenovo's beanpod keymaster, so Android gives it the
   system build.prop values (16 / 2026-05-01). Recovery now uses exactly those (fix021). run15 (UI
   only) was stopped so run16 has both.
+- run16 on the tablet: metadata decryption worked and /data mounted for the first time. Three things
+  were left (fix022): keymaster wanted to upgrade the key, so the GSI gives it release 13 (from vbmeta)
+  with the build.prop patch; the FBE keyring was missing; and the boot HAL needs /misc in the fstab,
+  without which the /data mount waited forever. The key files on the tablet are unchanged (recovery
+  never writes upgraded keys back) and Android still unlocks normally.
 - To fit without that (run10 was still 1.4 MB too large): OrangeFox is English only, uses the
   Roboto font instead of InterDisplay, recovery's `snapuserd` points to the identical first-stage
   copy, and only three large tools are UPX-packed: `update_engine_sideload`, `magiskboot` and

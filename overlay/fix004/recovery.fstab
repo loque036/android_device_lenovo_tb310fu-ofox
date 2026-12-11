@@ -1,7 +1,9 @@
 # TB310FU (t6100a_wifi) recovery fstab - written by fix004
 # Deliberately NOT listed: nvram, nvdata, nvcfg, protect1, protect2, persist, proinfo, seccfg,
-# lk, preloader, frp, otp, para, misc. They hold device-unique calibration/identity data, and
+# lk, preloader, frp, otp, para. They hold device-unique calibration/identity data, and
 # listing them would let the recovery UI wipe, format or restore them.
+# fix022: misc IS listed (no backup/flash/wipe flags, so it never shows in the UI): the MTK boot HAL
+# refuses to start without it, and mounting /data (checkpoint=fs) waits for that HAL forever (run16).
 #
 # <src>                                  <mnt_point>      <type> <mnt_flags>                                   <fs_mgr_flags>
 system                                    /system          ext4   ro                                            wait,slotselect,logical,first_stage_mount
@@ -16,3 +18,4 @@ product                                   /product         ext4   ro            
 /dev/block/by-name/vbmeta_vendor          /vbmeta_vendor   emmc   defaults                                      slotselect
 /devices/platform/externdevice*           auto             auto   defaults                                      voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/mt_usb*                 auto             vfat   defaults                                      voldmanaged=usbotg:auto
+/dev/block/by-name/misc                   /misc            emmc   defaults                                      defaults

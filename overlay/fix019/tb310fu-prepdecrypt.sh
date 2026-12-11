@@ -12,7 +12,7 @@
 # service that waits for the system device) before the keymaster HAL starts (init.recovery.tee.rc
 # waits for tb310fu.km.props=1).
 #
-# The values come from the installed system's build.prop. That is what Android's beanpod keymaster
+# The values come from the installed system (fix021/fix022, see below). Android's beanpod keymaster
 # reads, also on TrebleDroid GSIs: their rw-system.sh redirect to ro.keymaster.xxx.* only patches a
 # fixed list of other vendors' keymaster libraries. run14 proved it: with the GSI-redirect values
 # (13 / 2025-03-01) the TEE logged "key os patch level(202605) > os patch level(202503)", i.e. the key
@@ -41,10 +41,18 @@ if [ $ok = 0 ]; then
 fi
 BP=$M/system/build.prop
 [ -f $BP ] || BP=$M/build.prop
-rel=""; spl=""
+rel=""; spl=""; src="system build.prop"
 if [ -f $BP ]; then
     rel=$(grep -m1 '^ro.build.version.release=' $BP | cut -d= -f2)
     spl=$(grep -m1 '^ro.build.version.security_patch=' $BP | cut -d= -f2)
+    # fix022: on a TrebleDroid GSI, Android hands vendor keymaster the release from rw-system.sh
+    # fixSPL (smallest com.android.build.system.os_version in vbmeta*, 13 here) but the real patch
+    # level. run16 proved both halves: with 16 the TEE wanted to upgrade the key (release too high),
+    # and with 13 / 2025-03-01 (run14) it said the key patch is 202605 = this build.prop patch.
+    if [ -f $M/system/bin/rw-system.sh ] && grep -q "ro.keymaster.xxx.release" $M/system/bin/rw-system.sh; then
+        vb=$(/system/bin/toybox strings -n 2 /dev/block/by-name/vbmeta* 2>/dev/null | grep -A1 com.android.build.system.os_version | grep -E "^[0-9]+$" | sort -n | head -n1)
+        [ -n "$vb" ] && rel=$vb && src="TrebleDroid GSI (release from vbmeta, patch from build.prop)"
+    fi
 fi
 umount $M 2>/dev/null || umount -l $M
 
@@ -56,5 +64,5 @@ if [ -z "$rel" ] || [ -z "$spl" ]; then
 fi
 /system/bin/resetprop ro.build.version.release "$rel"
 /system/bin/resetprop ro.build.version.security_patch "$spl"
-log "system build.prop: keymaster gets release $(getprop ro.build.version.release), patch $(getprop ro.build.version.security_patch)"
+log "$src: keymaster gets release $(getprop ro.build.version.release), patch $(getprop ro.build.version.security_patch)"
 done_
