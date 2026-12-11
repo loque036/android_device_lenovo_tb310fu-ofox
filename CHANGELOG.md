@@ -4,7 +4,24 @@ Every OrangeFox build that boots on the tablet (Lenovo Tab M9, TB310FU), newest 
 numbers are the build runs (run01, run02, ...); runs that did not boot are listed under the build
 that fixed them.
 
-## Unreleased (next build, run 20): not tested yet
+## 2026-12-11, build 20 (run 20)
+
+Image 33,007,616 bytes, 477,184 bytes free in the 32 MiB boot partition.
+
+Tested on the tablet (flashed to `boot_a`, with the installed TrebleDroid GSI):
+- Android boots normally from the image.
+- `/data` decrypts with no screen lock (metadata encryption + FBE v2): keymaster gets release 13 and
+  patch 2026-05-01 and accepts the key without asking for an upgrade; internal storage is readable
+  in the file manager. The key files are unchanged.
+- All critical partitions stay read-only in the kernel while the TEE runs.
+- UI at the new scale (width 0.74, height 0.556); OrangeFox no longer waits minutes at the logo
+  (boot HAL starts now that `/misc` is listed).
+
+Not tested yet: unlocking with a PIN, pattern or password; the fonts page and the right-edge back
+gesture (fix024); scrolling in the fixed menus (fix023); backup, restore, zip installs, sideload.
+
+Builds 12, 13, 14 and 16 also booted Android and are released as development builds: they show the
+decryption work step by step but cannot decrypt `/data`. What was fixed after each:
 
 - Decryption of `/data` (metadata encryption + FBE v2) with the stock Microtrust beanpod TEE:
   `teei_daemon`, keymaster 4.1 and gatekeeper 1.0 from the stock S000909 vendor (fix013).

@@ -2,7 +2,7 @@
 
 ![OrangeFox](https://img.shields.io/badge/OrangeFox-fox__12.1-F57C00)
 ![Status](https://img.shields.io/badge/status-in_development-orange)
-![Latest build](https://img.shields.io/badge/latest_build-2026--12--10_build6-green)
+![Latest build](https://img.shields.io/badge/latest_build-2026--12--11_build20-green)
 ![License](https://img.shields.io/badge/license-Apache_2.0-blue)
 
 Unofficial **OrangeFox Recovery** (branch `fox_12.1`) for the **Lenovo Tab M9, Wi-Fi (TB310FU,
@@ -36,7 +36,7 @@ started yet).
 
 ## Status
 
-Latest release: **2026-12-10 build6 (run 06)**, tested on the tablet.
+Latest release: **2026-12-11 build20 (run 20)**, tested on the tablet.
 
 | | |
 |---|---|
@@ -45,10 +45,12 @@ Latest release: **2026-12-10 build6 (run 06)**, tested on the tablet.
 | adb | ✅ |
 | MTP | ✅ the tablet shows up as MTP + adb (`18d1:4ee2`); copying files from a PC not tested yet |
 | Shell tools (`getprop`, `setprop`, ...) | ✅ |
-| `/data` and internal storage | ❌ no decryption in build6. Decryption support (fix013–019) is in the next build, **not tested yet** |
+| `/data` and internal storage | ✅ decrypts (metadata encryption + FBE v2, Microtrust TEE), tested without a screen lock; PIN, pattern and password not tested yet |
+| Battery, brightness | ✅ |
+| UI scale | ✅ smaller tablet scale since build20; scrolling in fixed menus, fonts page and right-edge back gesture to be retested |
 | Backup, restore, installing zips, sideload | not tested yet |
 
-To fit the 32 MiB boot partition with decryption, the next build is English only, uses the Roboto font, and UPX-packs three large tools (never `init`, `recovery` or `adbd`).
+To fit the 32 MiB boot partition with decryption, builds from run11 on are English only, use the Roboto font, and UPX-pack three large tools (never `init`, `recovery` or `adbd`).
 
 Full history: [CHANGELOG.md](CHANGELOG.md).
 
