@@ -15,8 +15,8 @@ working OrangeFox tree inside an OrangeFox `fox_12.1` source checkout, plus the 
 Every fix says in its header what was wrong (with the exact error) and why the change fixes it.
 The list is in [docs/FIXES.md](docs/FIXES.md).
 
-It is also meant to be the recovery for an unofficial LineageOS 24 build for this tablet (not
-started yet).
+It is also the recovery for the unofficial LineageOS 24.2 build for this tablet:
+[android_device_lenovo_tb310fu](https://github.com/loque036/android_device_lenovo_tb310fu) (in development).
 
 > **Made by an AI.** The fix scripts, build scripts and docs in this repository were written by
 > **Claude** (Anthropic's AI model, working through Claude Code). [@loque036](https://github.com/loque036)
